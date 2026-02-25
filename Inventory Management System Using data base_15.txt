@@ -1,0 +1,27 @@
+set serveroutput on
+
+create or replace trigger
+check1 before insert on inventory_master1 for each row
+declare
+begin
+if(:new.amount<0)then
+raise_application_error(-20040,'invalid amount');
+end if;
+end;
+/
+
+insert into inventory_master1 values(&orderid,&custid,'&orderdate',&amount);
+
+create or replace trigger
+check2 before insert on inventory_trans1 for each row
+declare
+begin
+if(:new.quantity<0)then
+raise_application_error(-20040,'invalid quantity');
+end if;
+end;
+
+insert into inventory_trans1 values (&orderid,&productid,'&productname',&quantity,&unitprice);
+
+insert into inventory_trans1 values (&orderid,&productid,'&productname',&quantity,&unitprice);
+
